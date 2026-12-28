@@ -3,317 +3,383 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمودي • 3 يناير</title>
+  <title>سماء ميلاد محمودي ✨</title>
   <style>
     :root {
-      --navy-1: #050914;
-      --navy-2: #0B1426;
-      --navy-3: #13223D;
-      --glass: rgba(11, 20, 38, 0.72);
-      --line: rgba(255, 255, 255, 0.14);
-      --accent: rgba(226, 198, 138, 0.42);
-      --ink: #F5F7FA;
+      --bg-top: #040814;
+      --bg-mid: #0a1633;
+      --bg-horizon: #13254d;
+      --glass: rgba(9, 18, 42, 0.64);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.78);
+      --accent: #ffd37a;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      color: var(--ink);
-      background: radial-gradient(circle at 50% 0%, var(--navy-3) 0%, var(--navy-2) 48%, var(--navy-1) 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 62%, var(--bg-horizon) 100%);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* خلفية النجوم المتحركة */
-    #bg-stars {
+    canvas#skyCanvas {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .cursor-glow {
-      position: fixed;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(120, 165, 255, 0.14), transparent 70%);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 1;
-      transition: opacity 0.3s ease;
+      z-index: -2;
     }
 
-    /* دخلة البداية */
-    #intro {
+    canvas#fxCanvas {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 24px;
-      background: radial-gradient(circle at center, #11203B 0%, #050914 80%);
-      transition: opacity 0.85s ease, visibility 0.85s ease;
-    }
-    #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .intro-box { max-width: 480px; }
-    .intro-date { letter-spacing: 2px; opacity: 0.78; font-size: 0.95rem; margin-bottom: 10px; }
-    .intro-title { font-size: clamp(2.1rem, 6vw, 3.3rem); margin: 0 0 18px; font-weight: 700; }
-    .enter-btn {
-      border: 1px solid var(--accent);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--ink);
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-size: 1rem;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
+      z-index: 20;
+      pointer-events: none;
     }
 
-    .wrap {
-      position: relative;
-      z-index: 2;
-      max-width: 780px;
+    .container {
+      max-width: 860px;
       margin: 0 auto;
-      padding: 40px 18px 90px;
+      padding: 2rem 1.1rem 4rem;
+      display: grid;
+      gap: 1.2rem;
+      position: relative;
+      z-index: 1;
     }
+
     .card {
       background: var(--glass);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 28px;
-      margin-bottom: 22px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.35rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
     }
-    .card.show { opacity: 1; transform: translateY(0); }
 
-    h1 { margin: 0 0 8px; font-size: clamp(1.9rem, 4.5vw, 2.7rem); }
-    h2 { margin: 0 0 12px; font-size: 1.35rem; }
-    .meta { opacity: 0.76; font-size: 0.94rem; margin-bottom: 16px; }
-    p { line-height: 2; margin: 0 0 14px; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
 
     .btn {
-      display: inline-block;
-      text-decoration: none;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--line);
-      padding: 11px 22px;
+      background: linear-gradient(135deg, #244385, #122247);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.68rem 1.15rem;
       border-radius: 999px;
-      font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.15s ease;
+      text-decoration: none;
+      display: inline-block;
     }
-    .btn:hover { transform: translateY(-2px); border-color: var(--accent); background: rgba(255, 255, 255, 0.16); }
+    .btn:hover { transform: translateY(-1px); }
 
-    /* الكيكة */
-    .cake-area { text-align: center; padding: 14px 0 6px; }
-    .cake { width: 220px; margin: 0 auto 18px; cursor: pointer; }
-    .flame {
-      width: 20px; height: 34px; margin: 0 auto 4px;
-      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      background: radial-gradient(circle at 50% 75%, #fff, #ffd98e 55%, #7aa2ff);
-      box-shadow: 0 0 26px rgba(255, 224, 155, 0.9);
-      animation: flicker 0.9s infinite alternate;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .flame.off { opacity: 0; transform: scale(0.2); animation: none; }
-    @keyframes flicker { from { transform: rotate(-3deg) scale(0.95); } to { transform: rotate(3deg) scale(1.08); } }
-    .candle { width: 20px; height: 46px; margin: 0 auto; border-radius: 6px; background: repeating-linear-gradient(45deg, #274472, #274472 6px, #dce6f7 6px, #dce6f7 12px); }
-    .layer-top { height: 36px; border-radius: 20px 20px 10px 10px; background: linear-gradient(90deg, #1b3159, #2c4c82, #1b3159); }
-    .layer-mid { height: 54px; margin-top: 6px; border-radius: 14px; background: linear-gradient(90deg, #101e38, #1e355e, #101e38); }
-    .plate { height: 14px; width: 248px; margin: 6px -14px 0; border-radius: 999px; background: rgba(255, 255, 255, 0.28); }
-
-    audio { width: 100%; margin-top: 10px; filter: invert(0.92) hue-rotate(180deg); }
-
-    /* سماء 3 يناير 2008 */
-    .sky-wrap {
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #060d1c;
-      min-height: 320px;
+    .countdown {
       display: grid;
-      place-items: center;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+      text-align: center;
     }
-    #celestial-map { width: 100%; }
+    .box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.8rem 0.35rem;
+    }
+    .box strong { display: block; font-size: 1.45rem; color: var(--accent); }
+    .box span { font-size: 0.8rem; color: var(--muted); }
 
-    /* العدّاد */
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
-    .cell { padding: 16px 8px; border-radius: 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); }
-    .cell strong { display: block; font-size: 1.7rem; font-weight: 700; }
-    .cell span { font-size: 0.88rem; opacity: 0.78; }
+    audio {
+      width: 100%;
+      margin-top: 0.7rem;
+      border-radius: 12px;
+    }
 
-    /* الباقة */
-    .bouquet-box { text-align: center; cursor: pointer; }
-    .bouquet-box svg { width: 240px; max-width: 100%; height: auto; animation: sway 5s ease-in-out infinite; transform-origin: 50% 85%; }
-    @keyframes sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
-
-    .spark {
+    .modal {
       position: fixed;
-      pointer-events: none;
+      inset: 0;
       z-index: 60;
-      font-size: 1.15rem;
-      animation: rise 0.9s ease-out forwards;
+      background: rgba(3, 6, 15, 0.78);
+      display: none;
+      place-items: center;
+      padding: 1rem;
     }
-    @keyframes rise {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
-      100% { opacity: 0; transform: translate(-50%, -130%) scale(1.4); }
+    .modal.open { display: grid; }
+    .modal-card {
+      max-width: 680px;
+      width: 100%;
+      background: #0a142d;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem;
+      display: grid;
+      gap: 0.8rem;
     }
+    .modal-card img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+    }
+
+    p { color: var(--muted); line-height: 1.7; }
+    h2 { font-size: 1.12rem; margin-bottom: 0.35rem; }
+    code { color: var(--accent); }
   </style>
 </head>
 <body>
-  <canvas id="bg-stars"></canvas>
-  <div class="cursor-glow" id="glow"></div>
+  <canvas id="skyCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
 
-  <!-- شاشة دخول -->
-  <div id="intro">
-    <div class="intro-box">
-      <div class="intro-date">3 JANUARY • TOBRUK</div>
-      <h1 class="intro-title">محمودي</h1>
-      <button class="enter-btn" onclick="enterSite()">افتح الليلة</button>
+  <main class="container">
+    <section class="card row">
+      <div>
+        <h2>سماء ٣ يناير ٢٠٠٨ — طبرق</h2>
+        <p>حرّك/المس السماء لتوصيل النجوم، أو اضغط لألعاب نارية</p>
+      </div>
+      <div class="row">
+        <button class="btn" id="constellationBtn">خطوط الكوكبات: تشغيل</button>
+        <button class="btn" id="meteorBtn">شهاب ✨</button>
+        <button class="btn" id="photoModalBtn">معاينة بطاقة الصورة</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>العدّاد التنازلي (٣ يناير ٢٠٢٧ — ١١:٠٠ ص بتوقيت طبرق)</h2>
+      <div class="countdown">
+        <div class="box"><strong id="d">0</strong><span>أيام</span></div>
+        <div class="box"><strong id="h">0</strong><span>ساعات</span></div>
+        <div class="box"><strong id="m">0</strong><span>دقائق</span></div>
+        <div class="box"><strong id="s">0</strong><span>ثواني</span></div>
+      </div>
+    </section>
+
+    <section class="card row">
+      <div>
+        <h2>تفاعل الكيكة والأمنية</h2>
+        <p id="wishText">اضغط على الكيكة لإطفاء الشموع وإطلاق شرار</p>
+      </div>
+      <button class="btn" id="cakeBtn" style="font-size:1.5rem; padding:0.5rem 1.1rem;">🎂</button>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>أغنية سبوتيفاي</h2>
+        <iframe
+          style="border-radius:12px; margin-top:0.5rem;"
+          src="https://open.spotify.com/embed/track/6IwKcFdiRQZOWeYNhUiWIv?utm_source=generator&theme=0"
+          width="100%"
+          height="152"
+          frameBorder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </section>
+
+      <section class="card">
+        <h2>الرسالة الصوتية</h2>
+        <p>إذا رفعتِ ملفك باسم <code>voice.mp3</code> في المستودع بيشتغل هنا مباشرة:</p>
+        <audio id="voicePlayer" controls preload="metadata" src="./voice.mp3"></audio>
+        <div style="margin-top:0.75rem;">
+          <a class="btn" id="voiceLink" href="https://drive.google.com" target="_blank" rel="noopener">فتح رابط الرسالة الصوتية</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal" id="photoModal">
+    <div class="modal-card">
+      <div class="row">
+        <h2>بطاقة الاحتفال (خيار منفصل)</h2>
+        <button class="btn" id="closeModal">إغلاق</button>
+      </div>
+      <img src="./sky-birthday.jpg" alt="بطاقة احتفال" />
+      <p>ملاحظة: لو حابة تظهر الصورة هنا، ارفعيها في المستودع بنفس الاسم <code>sky-birthday.jpg</code>.</p>
     </div>
   </div>
 
-  <main class="wrap">
-    <section class="card">
-      <h1>كل عام وأنت بخير يا محمودي</h1>
-      <div class="meta">3 يناير 2008 • طبرق، ليبيا (UTC+2)</div>
-      <p>
-        بصراحة ما توقعت إني بكون لسه أكلمك وأشاركك هذا اليوم، يوم ميلادك في 3 يناير..
-        يمكن الصدف أو الأيام هي اللي خلتنا نوصل هنا، لكن الأكيد إني مبسوطة بهالشي.
-      </p>
-      <p>
-        في سنتك الجديدة، ما أتمنى لك بس أماني عادية، أتمنى لك من قلبي السعادة اللي تسكن قلبك، وراحة البال اللي تستاهلها،
-        وإنك تنسى وتتخطى كل شي قديم أو وجع أذاك قبل، وتبدأ صفحة جديدة كلها خفّة وضحك وأيام تشبه طيبتك وتليق فيك.
-      </p>
-    </section>
-
-    <section class="card cake-area">
-      <div class="cake" onclick="blowCandle()">
-        <div class="flame" id="flame"></div>
-        <div class="candle"></div>
-        <div class="layer-top"></div>
-        <div class="layer-mid"></div>
-        <div class="plate"></div>
-      </div>
-      <button class="btn" onclick="blowCandle()">اطفِ الشمعة</button>
-      <button class="btn" onclick="relightCandle()">أشعلها</button>
-      <p id="wish" style="margin-top:14px; opacity:0.92;"></p>
-    </section>
-
-    <section class="card">
-      <h2>رسالتي الصوتية</h2>
-      <audio controls preload="metadata">
-        <source src="https://drive.google.com/uc?export=download&id=1yPr67lU3tjbb8UELwP_I-PYsOifEjKsa" type="audio/mp4" />
-      </audio>
-      <div style="margin-top:12px;">
-        <a class="btn" href="https://drive.google.com/file/d/1yPr67lU3tjbb8UELwP_I-PYsOifEjKsa/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">فتح الصوت مباشرة</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>سماء ليلة ميلادك في طبرق</h2>
-      <div class="meta">3 يناير 2008 • 11:00 صباحاً (32.08° N, 23.97° E)</div>
-      <div class="sky-wrap">
-        <div id="celestial-map"></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>أغنية بنفس التاريخ</h2>
-      <iframe
-        style="border-radius:16px; border:0; width:100%; height:152px;"
-        src="https://open.spotify.com/embed/track/6IwKcFdiRQZOWeYNhUiWIv?utm_source=generator"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
-      <div style="margin-top:12px;">
-        <a class="btn" href="https://open.spotify.com/track/6IwKcFdiRQZOWeYNhUiWIv?si=XmE-sUfFSzmSHQqCTid5sw&utm_source=copy-link" target="_blank" rel="noopener noreferrer">فتح في سبوتيفاي</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>العدّاد</h2>
-      <div class="grid-4">
-        <div class="cell"><strong id="d">--</strong><span>أيام</span></div>
-        <div class="cell"><strong id="h">--</strong><span>ساعات</span></div>
-        <div class="cell"><strong id="m">--</strong><span>دقائق</span></div>
-        <div class="cell"><strong id="s">--</strong><span>ثوانٍ</span></div>
-      </div>
-    </section>
-
-    <section class="card bouquet-box" onclick="document.getElementById('b-txt').textContent='سنة هادية ومليانة أشياء تشبهك.'">
-      <h2>باقة ورد</h2>
-      <svg viewBox="0 0 280 270" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="82,126 140,252 198,126" fill="#182B4D" />
-        <line x1="140" y1="95" x2="140" y2="205" stroke="#4D7C6F" stroke-width="6" />
-        <circle cx="105" cy="108" r="28" fill="#DCE6F7" opacity="0.85" />
-        <circle cx="175" cy="108" r="28" fill="#DCE6F7" opacity="0.85" />
-        <circle cx="140" cy="78" r="35" fill="#F5F7FA" />
-        <circle cx="140" cy="126" r="26" fill="#AFC4E8" opacity="0.8" />
-        <polygon points="68,140 140,258 212,140 170,156 140,144 110,156" fill="#2A4675" />
-        <rect x="112" y="186" width="56" height="12" rx="6" fill="#E2C68A" />
-      </svg>
-      <p id="b-txt" style="opacity:0.85; margin-top:8px;">اضغط على الباقة</p>
-    </section>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/d3@3/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/celestial.min.js"></script>
   <script>
-    function enterSite() {
-      document.getElementById("intro").classList.add("hide");
-      burst(window.innerWidth / 2, window.innerHeight / 2);
+    // إذا عندك رابط مباشر لرسالتك الصوتية، حطيه هنا:
+    const VOICE_URL = "./voice.mp3";
+    const voicePlayer = document.getElementById("voicePlayer");
+    if (VOICE_URL) voicePlayer.src = VOICE_URL;
+
+    const skyCanvas = document.getElementById("skyCanvas");
+    const sCtx = skyCanvas.getContext("2d");
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fCtx = fxCanvas.getContext("2d");
+
+    let stars = [];
+    let meteors = [];
+    let sparks = [];
+    let showLines = true;
+    const pointer = { x: -999, y: -999 };
+
+    let seed = 3012008;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
     }
 
-    // ظهور البطاقات بالتمرير
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("show"); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".card").forEach((c) => io.observe(c));
+    function resize() {
+      skyCanvas.width = fxCanvas.width = window.innerWidth;
+      skyCanvas.height = fxCanvas.height = window.innerHeight;
+      seed = 3012008;
+      const count = Math.min(240, Math.floor((skyCanvas.width * skyCanvas.height) / 6500));
+      stars = Array.from({ length: count }, () => ({
+        x: rand() * skyCanvas.width,
+        y: rand() * (skyCanvas.height * 0.88),
+        r: rand() * 1.9 + 0.5,
+        phase: rand() * Math.PI * 2,
+        speed: rand() * 0.025 + 0.008,
+        tint: rand() > 0.78 ? "255,216,140" : "255,255,255"
+      }));
+    }
+    resize();
+    window.addEventListener("resize", resize);
 
-    // هالة اللمس/الماوس + شرارات
-    const glow = document.getElementById("glow");
-    window.addEventListener("pointermove", (e) => {
-      glow.style.left = e.clientX + "px";
-      glow.style.top = e.clientY + "px";
-    });
-    function burst(x, y) {
-      const icons = ["✦", "✧", "·"];
-      for (let i = 0; i < 8; i++) {
-        const s = document.createElement("div");
-        s.className = "spark";
-        s.textContent = icons[i % icons.length];
-        s.style.left = (x + (Math.random() - 0.5) * 90) + "px";
-        s.style.top = (y + (Math.random() - 0.5) * 90) + "px";
-        document.body.appendChild(s);
-        setTimeout(() => s.remove(), 900);
+    function addMeteor() {
+      meteors.push({
+        x: Math.random() * skyCanvas.width * 0.75,
+        y: Math.random() * skyCanvas.height * 0.35,
+        vx: 7.5 + Math.random() * 3.5,
+        vy: 3.2 + Math.random() * 2,
+        life: 1
+      });
+    }
+
+    function addSparks(x, y, n = 36) {
+      const palette = ["#ffffff", "#ffd37a", "#8ec5ff", "#ffc2dc"];
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.25;
+        const spd = Math.random() * 5.2 + 1.4;
+        sparks.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: Math.random() * 2.8 + 1.2,
+          life: 1,
+          color: palette[i % palette.length]
+        });
       }
     }
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest("button, a, audio, iframe")) burst(e.clientX, e.clientY);
+
+    window.addEventListener("pointermove", (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
     });
 
-    // الكيكة
-    function blowCandle() {
-      document.getElementById("flame").classList.add("off");
-      document.getElementById("wish").textContent = "إن شاء الله تتحقق وتنسى كل اللي أذاك.";
-      burst(window.innerWidth / 2, window.innerHeight * 0.45);
-    }
-    function relightCandle() {
-      document.getElementById("flame").classList.remove("off");
-      document.getElementById("wish").textContent = "";
-    }
+    window.addEventListener("click", (e) => {
+      if (e.target.closest("button, .modal-card, audio, iframe, a")) return;
+      addSparks(e.clientX, e.clientY, 24);
+    });
 
-    // العدّاد (3 يناير 2027 • 11:00 ص طبرق = 09:00 UTC)
+    const constBtn = document.getElementById("constellationBtn");
+    constBtn.addEventListener("click", () => {
+      showLines = !showLines;
+      constBtn.textContent = `خطوط الكوكبات: ${showLines ? "تشغيل" : "إيقاف"}`;
+    });
+
+    document.getElementById("meteorBtn").addEventListener("click", addMeteor);
+
+    let blown = false;
+    const wishText = document.getElementById("wishText");
+    document.getElementById("cakeBtn").addEventListener("click", (e) => {
+      blown = !blown;
+      wishText.textContent = blown ? "انطفت الشموع ✨ أمنية محفوظة تحت سماء طبرق" : "الشموع مشتعلة 🕯️ اضغط لإطفائها";
+      addSparks(e.clientX, e.clientY, 48);
+      addMeteor();
+    });
+
+    const photoModal = document.getElementById("photoModal");
+    document.getElementById("photoModalBtn").addEventListener("click", () => photoModal.classList.add("open"));
+    document.getElementById("closeModal").addEventListener("click", () => photoModal.classList.remove("open"));
+    photoModal.addEventListener("click", (e) => {
+      if (e.target === photoModal) photoModal.classList.remove("open");
+    });
+
+    setInterval(addMeteor, 4500);
+
+    function loop() {
+      sCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+
+      const horizonY = skyCanvas.height * 0.88;
+      const grad = sCtx.createLinearGradient(0, horizonY - 60, 0, skyCanvas.height);
+      grad.addColorStop(0, "rgba(26, 56, 112, 0)");
+      grad.addColorStop(1, "rgba(8, 18, 42, 0.78)");
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, horizonY - 60, skyCanvas.width, skyCanvas.height - horizonY + 60);
+
+      const near = [];
+      for (const st of stars) {
+        st.phase += st.speed;
+        const alpha = 0.35 + Math.abs(Math.sin(st.phase)) * 0.65;
+        sCtx.fillStyle = `rgba(${st.tint},${alpha})`;
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fill();
+
+        if (Math.hypot(st.x - pointer.x, st.y - pointer.y) < 135) {
+          near.push(st);
+        }
+      }
+
+      if (showLines && near.length > 1) {
+        sCtx.strokeStyle = "rgba(180, 215, 255, 0.28)";
+        sCtx.lineWidth = 1;
+        for (let i = 0; i < near.length; i++) {
+          for (let j = i + 1; j < near.length; j++) {
+            if (Math.hypot(near[i].x - near[j].x, near[i].y - near[j].y) < 95) {
+              sCtx.beginPath();
+              sCtx.moveTo(near[i].x, near[i].y);
+              sCtx.lineTo(near[j].x, near[j].y);
+              sCtx.stroke();
+            }
+          }
+        }
+      }
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        sCtx.strokeStyle = `rgba(255, 236, 190, ${m.life})`;
+        sCtx.lineWidth = 2;
+        sCtx.beginPath();
+        sCtx.moveTo(m.x, m.y);
+        sCtx.lineTo(m.x - m.vx * 7, m.y - m.vy * 7);
+        sCtx.stroke();
+        m.x += m.vx; m.y += m.vy; m.life -= 0.018;
+        if (m.life <= 0) meteors.splice(i, 1);
+      }
+
+      fCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        fCtx.globalAlpha = p.life;
+        fCtx.fillStyle = p.color;
+        fCtx.beginPath();
+        fCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fCtx.fill();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life -= 0.022;
+        if (p.life <= 0) sparks.splice(i, 1);
+      }
+      fCtx.globalAlpha = 1;
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+
     const target = Date.UTC(2027, 0, 3, 9, 0, 0);
     function tick() {
       const diff = Math.max(0, target - Date.now());
@@ -324,54 +390,6 @@
     }
     tick();
     setInterval(tick, 1000);
-
-    // نجوم الخلفية المتحركة
-    const c = document.getElementById("bg-stars");
-    const ctx = c.getContext("2d");
-    let pts = [];
-    function initStars() {
-      c.width = window.innerWidth;
-      c.height = window.innerHeight;
-      pts = Array.from({ length: 160 }, () => ({
-        x: Math.random() * c.width,
-        y: Math.random() * c.height,
-        r: Math.random() * 1.8 + 0.3,
-        p: Math.random() * Math.PI * 2,
-        v: Math.random() * 0.02 + 0.008
-      }));
-    }
-    initStars();
-    window.addEventListener("resize", initStars);
-    (function draw() {
-      ctx.clearRect(0, 0, c.width, c.height);
-      for (const s of pts) {
-        s.p += s.v;
-        const a = 0.25 + 0.75 * Math.abs(Math.sin(s.p));
-        ctx.fillStyle = `rgba(245, 247, 250, ${a.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    })();
-
-    // خريطة السماء الفلكية ليوم 3 يناير 2008 في طبرق
-    if (window.Celestial) {
-      Celestial.display({
-        container: "celestial-map",
-        projection: "stereographic",
-        transform: "equatorial",
-        geopos: [32.08, 23.97],
-        date: new Date("2008-01-03T09:00:00Z"),
-        interactive: true,
-        controls: false,
-        background: { fill: "#060d1c", opacity: 1, stroke: "#1e355e", width: 1 },
-        stars: { show: true, limit: 5.5, colors: false, style: { fill: "#f5f7fa", opacity: 0.9 } },
-        constellations: { show: true, names: false, lines: true, lineStyle: { stroke: "#5c7cb8", width: 0.8, opacity: 0.6 } },
-        mw: { show: true, style: { fill: "#284170", opacity: 0.2 } },
-        horizon: { show: true, stroke: "#e2c68a", width: 1, fill: "transparent" }
-      });
-    }
   </script>
 </body>
 </html>
